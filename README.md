@@ -2,11 +2,20 @@
 
 Smart Beauty, kullanıcının cilt tipini seçtiği, 3 saniyelik yapay zeka analizi simülasyonunun ardından kişiselleştirilmiş cilt bakım ürünlerini görüntüleyip sepete ekleyebildiği full-stack bir vaka çalışmasıdır.
 
+## Canlı Demo
+
+- Uygulama: [smartbeauty.dnzilkay.com](https://smartbeauty.dnzilkay.com)
+
+> **Şeffaflık notu:** “AI analizi” gerçek bir makine öğrenmesi modeli veya
+> harici yapay zekâ servisi kullanmaz. Üç saniyelik backend gecikmesiyle ürün
+> önerisi deneyimini simüle eder; öneriler seçilen cilt tipine göre kural tabanlı
+> olarak filtrelenir ve önceliklendirilir.
+
 ## Özellikler
 
 - Kuru, yağlı ve karma cilt tipi seçimi
 - Cilt tipini belirlemeye yardımcı mini quiz
-- Backend üzerinde 3 saniyelik analiz gecikmesi
+- Backend üzerinde 3 saniyelik analiz simülasyonu
 - Analiz süresince animasyonlu loading deneyimi
 - Cilt tipine göre filtrelenen ve önceliklendirilen ürün önerileri
 - Yerel premium ürün mockupları
@@ -169,6 +178,9 @@ npm --prefix frontend run build
 
 Mevcut test kapsamı; sepet hesaplaması, ürün kartları, cilt tipi seçimi, ana sayfa fazları, API istemcisi, ürün detayı, galeri, sepet çekmecesi ve backend endpointlerini içerir.
 
+GitHub Actions; her push ve pull request için frontend testlerini, lint ve
+production build kontrollerini, ayrıca backend testlerini çalıştırır.
+
 ## Git Standardı
 
 Commit mesajlarında Conventional Commits formatı kullanılmaktadır:
@@ -184,5 +196,6 @@ docs: dokümantasyon değişikliği
 ## Notlar
 
 - Ürünler ve fiyatlar temsilidir.
-- AI analizi gerçek bir model çağrısı yerine backend gecikmesiyle simüle edilmektedir.
+- AI analizi gerçek bir model çağrısı değildir; backend gecikmesi ve kural
+  tabanlı ürün eşleştirmesiyle simüle edilmektedir.
 - Ürün görselleri proje içinde yerel olarak saklandığı için harici görsel servisine bağımlılık yoktur.
