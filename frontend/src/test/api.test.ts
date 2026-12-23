@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError, fetchProduct, fetchProducts } from '@/lib/api';
+import { fetchProduct, fetchProducts } from '@/lib/api';
 import { mockProduct, mockProduct2 } from './fixtures';
 
 function jsonResponse(payload: unknown, status = 200): Response {
@@ -30,7 +30,7 @@ describe('API helpers', () => {
   it('fetchProducts 400 yanıtını anlamlı ApiError olarak döndürür', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse({}, 400)));
 
-    await expect(fetchProducts('dry')).rejects.toMatchObject<ApiError>({
+    await expect(fetchProducts('dry')).rejects.toMatchObject({
       name: 'ApiError',
       status: 400,
       message: 'Geçersiz cilt tipi.',
@@ -40,7 +40,7 @@ describe('API helpers', () => {
   it('ağ hatasını status 0 ApiError ile sarmalar', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
 
-    await expect(fetchProducts('oily')).rejects.toMatchObject<ApiError>({
+    await expect(fetchProducts('oily')).rejects.toMatchObject({
       status: 0,
       message: 'Sunucuya ulaşılamadı. Backend çalışıyor mu?',
     });
@@ -71,7 +71,7 @@ describe('API helpers', () => {
   it('fetchProduct 404 yanıtını ürün bulunamadı hatasına çevirir', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse({}, 404)));
 
-    await expect(fetchProduct('bilinmeyen')).rejects.toMatchObject<ApiError>({
+    await expect(fetchProduct('bilinmeyen')).rejects.toMatchObject({
       status: 404,
       message: 'Aradığın ürün bulunamadı.',
     });
